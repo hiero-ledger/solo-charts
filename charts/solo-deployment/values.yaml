@@ -89,6 +89,7 @@ defaults:
       pullPolicy: "IfNotPresent"
     resources: { }
     extraEnv: [ ]
+    lifecycle: { }
   consensus:
     service:
       type: "NodePort"

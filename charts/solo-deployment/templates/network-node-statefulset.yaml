@@ -4,6 +4,7 @@
 {{- $networkNodeKeySecrets := lookup "v1" "Secret" $.Release.Namespace $networkNodeKeySecretName }}
 {{- $root := $node.root | default $.Values.defaults.root }}
 {{- $rootExtraEnv := ($root).extraEnv | default $.Values.defaults.root.extraEnv }}
+{{- $rootLifecycle := ($root).lifecycle | default $.Values.defaults.root.lifecycle }}
 {{- $rootImage := ($node.root).image | default $.Values.defaults.root.image }}
 {{- $recordStream := ($node.sidecars).recordStreamUploader | default $.Values.defaults.sidecars.recordStreamUploader }}
 {{- $eventStream := ($node.sidecars).eventStreamUploader | default $.Values.defaults.sidecars.eventStreamUploader }}
@@ -201,6 +202,10 @@ spec:
         imagePullPolicy: {{ include "solo.images.pullPolicy" (dict "image" $rootImage "defaults" $.Values.defaults) }}
         {{- with default $defaults.root.resources $node.resources }}
         resources:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- with $rootLifecycle }}
+        lifecycle:
           {{- toYaml . | nindent 10 }}
         {{- end }}
         volumeMounts:
